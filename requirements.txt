@@ -1,3 +1,1 @@
-pytlegram-bot
-)yingphone
-sqlite
+aiogram==3.4.1

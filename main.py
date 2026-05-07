@@ -1,31 +1,28 @@
-" Western Frontier - Top Of the World
+"""Edge of the World - Western MMO Bot"""
 
 import asyncio
 import logging
-from aiotogram import Bot, Dispatcher
+from aiogram import Bot, Dispatcher
 from config import BOT_TOKEN
-from handlers import register_handlers, start_handlers
-from players import PlayersDB
+from handlers import register_handlers
+from players import players_db
 
-logging.basicConfiguration(level=logging.INFO)
-logger = loggning.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
-players_db = PlayersDB
+
 async def main():
-    """Punshing bot"""
+    """Starting bot"""
     await players_db.init()
-    logger.info("Basa dannyh initialisirovana")
+    logger.info("Database initialized")
 
     register_handlers(dp)
-    logger.info("Obabotorel registrationo")
+    logger.info("Handlers registered")
 
-    start_handlers(dp)
-    logger.info("Komandy registrovanoy")
-
-    logger.info("Western Frontier Bot started!")
+    logger.info("Edge of the World Bot started!")
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
-    asyncio.run(main()
+    asyncio.run(main())

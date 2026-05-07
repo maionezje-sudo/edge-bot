@@ -1,1 +1,33 @@
-IiBIYW5kbGVycyBmb3IgdGhlIGJvdAoKaW1wb3J0IGFzeW5jaW8KZnJvbSBhaW90b2dyYW0gaW1wb3J0IEV4Y2VwdGlvbnMsIE1lc3NhZ2VCdXR0b24sIENhbGxiYWNrUXVlcnkKZnJvbSBwbGF5ZXJzIGltcG9ydCBwbGF5ZXJzX2RiLCBnZXRfcGxheWVyCgpjb21tYW5kcyA9IHt9CgpAZnVuY3Rpb24ocmVnaXN0ZXJfaGFuZGxlcnMpOgogICAgQGNvbW1hbmQoInN0YXJ0IikKICAgIGFzeW5jIGRlZiBzdGFydChjb250ZXh0KTogCiAgICAgICAgdXNlciA9IGNvbnRleHQudXNlcgogICAgICAgIGlmIGdldF9wbGF5ZXIodXNlci5pZCk6CiAgICAgICAgICAgIGF3YWl0IGNvbnRleHQucmVwbHkoIlRodSBhbHJlYWR5IHJlZ2lzdGVyZWQuIikKICAgICAgICBlbHNlOgogICAgICAgICAgICBuYW1lID0gdXNlci5maXJzdF9uYW1lCiAgICAgICAgICAgIGF3YWl0IHBsYXllcnNfZGIuY3JlYXRlX3BsYXllcih1c2VyLmlkLCBuYW1lKQogICAgICAgICAgICBhd2FpdCBjb250ZXh0LnJlcGx5KGYiSGVsbG8sIHtbmFtZX0hIFlvdSdyZSByZWdpc3RlcmVkISIpCgogICAgQGNvbW1hbmQoInByb2ZpbGUiKQogICAgYXN5bmMgZGVmIHByb2ZpbGUoY29udGV4dCk6CiAgICAgICAgdXNlciA9IGNvbnRleHQudXNlcgogICAgICAgIHBsYXllciA9IGdldF9wbGF5ZXIodXNlci5pZCkKICAgICAgICBpZiBub3QgcGxheWVyOgogICAgICAgICAgICBhd2FpdCBjb250ZXh0LnJlcGx5KCJZb3UgYXJlIG5vdCByZWdpc3RlcmVkLi91c2UgL3N0YXJ0IHRvIHJlZ2lzdGVyLiIpCiAgICAgICAgZWxzZTogCiAgICAgICAgICAgIGF3YWl0IGNvbnRleHQucmVwbHkocGYiUGxheWVyOiB7cGxheWVyWyduYW1lJ119XG5Hb2xkOiB7cGxheWVyWydnb2xkJ119XG5MZXZlbDoge3BsYXllclsnbGV2ZWwnXX0iKQoKQGFzeW5jIGRlZiByZWdpc3Rlcl9oYW5kbGVycyhkcCk6CiAgICBkcC5oYW5kbGVyX21lc3NhZ2Uoc3RhcnQpCiAgICBkcC5oYW5kbGVyX21lc3NhZ2UocHJvZmlsZSkKCgphc3luYyBkZWYgc3RhcnRfaGFuZGxlcnMoZHApOgogICAgQGNvbW1hbmQoInN0YXJ0IikKICAgIGFzeW5jIGRlZiBzdGFydChjb250ZXh0KToKICAgICAgICB1c2VyID0gY29udGV4dC51c2VyCiAgICAgICAgaWYgZ2V0X3BsYXllcih1c2VyLmlkKToKICAgICAgICAgICAgYXdhaXQgY29udGV4dC5yZXBseSgiVGh1IGFscmVhZHkgcmVnaXN0ZXJlZCIpCiAgICAgICAgZWxzZToKICAgICAgICAgICAgbmFtZSA9IHVzZXIuZmlyc3RfbmFtZQogICAgICAgICAgICBhd2FpdCBwbGF5ZXJzX2RiLmNyZWF0ZV9wbGF5ZXIodXNlci5pZCwgbmFtZSkKICAgICAgICAgICAgYXdhaXQgY29udGV4dC5yZXBseShmIkhlbGxvLCB7bmFtZX0hIFlvdSdyZSByZWdpc3RlcmVkISIpCgogICAgQGNvbW1hbmQoInByb2ZpbGUiKQogICAgYXN5bmMgZGVmIHByb2ZpbGUoY29udGV4dCk6CiAgICAgICAgdXNlciA9IGNvbnRleHQudXNlcgogICAgICAgIHBsYXllciA9IGdldF9wbGF5ZXIodXNlci5pZCkKICAgICAgICBpZiBub3QgcGxheWVyOgogICAgICAgICAgICBhd2FpdCBjb250ZXh0LnJlcGx5KCJZb3UgYXJlIG5vdCByZWdpc3RlcmVkLi91c2UgL3N0YXJ0IHRvIHJlZ2lzdGVyLiIpCiAgICAgICAgZWxzZTogCiAgICAgICAgICAgIGF3YWl0IGNvbnRleHQucmVwbHkocGYiUGxheWVyOiB7cGxheWVyWyduYW1lJ119XG5Hb2xkOiB7cGxheWVyWydnb2xkJ119XG5MZXZlbDoge3BsYXllclsnbGV2ZWwnXX0iKQ==
+"""Handlers for the bot"""
+
+from aiogram import types
+from aiogram.filters import Command
+from players import get_player, players_db
+
+async def start(message: types.Message):
+    """Handle /start command"""
+    user = message.from_user
+    player = get_player(user.id)
+    
+    if player:
+        await message.answer(f"Welcome back, {player['name']}!")
+    else:
+        name = user.first_name
+        players_db.create_player(user.id, name)
+        await message.answer(f"Hello, {name}! You are registered!")
+
+async def profile(message: types.Message):
+    """Handle /profile command"""
+    user = message.from_user
+    player = get_player(user.id)
+    
+    if not player:
+        await message.answer("You are not registered. Use /start")
+        return
+    
+    await message.answer(f"Player: {player['name']}\nGold: {player['gold']}\nLevel: {player['level']}")
+
+def register_handlers(dp):
+    """Register all command handlers"""
+    dp.message.register(start, Command("start"))
+    dp.message.register(profile, Command("profile"))
