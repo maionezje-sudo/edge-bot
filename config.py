@@ -1,7 +1,7 @@
 # Configuration bot
 
 # Token bot (polucha y @BotFather)
-BOT_TOKEN = ""
+BOT_TOKEN = "8626613816:AAgtYfseZnwrKZiG7bRZFV7A0aa0GBIsQ4"
 
 # Valuta igra
 GAME_CURRENCY = "$"
