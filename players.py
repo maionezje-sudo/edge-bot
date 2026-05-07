@@ -13,8 +13,9 @@ class PlayersDB:
     def init(self):
         """Initialize database"""
         self.conn = sqlite3.connect("edge-bot.sqlite")
-        self.conn.cursor().execute("CREATE TABLE IF NOT EXISTS players (player_id, name, gold, level)")
+        self.conn.cursor().execute("CREATE TABLE IF NOT EXISTS players (player_id INTEGER PRIMARY KEY, name TEXT, gold INTEGER, level INTEGER)")
         self.conn.commit()
+        logger.info("Database initialized")
 
     def create_player(self, player_id, name):
         """Create new player"""

@@ -15,7 +15,7 @@ dp = Dispatcher()
 
 async def main():
     """Starting bot"""
-    await players_db.init()
+    players_db.init()
     logger.info("Database initialized")
 
     register_handlers(dp)
